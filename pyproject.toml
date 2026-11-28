@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "erp-finetune-agent"
+version = "0.1.0"
+description = "Bounded ERP fine-tune agent: a one-sentence model-decision question to an evaluated, evidence-cited serving plan draft over a synthetic ERP corpus — multi-agent orchestration (Retriever, Analyst, Critic), fine-tune-vs-prompt decisions, cost/latency/quality serving tradeoffs, frozen eval, human gates, and an eval-and-tradeoffs dashboard."
+requires-python = ">=3.11"
+dependencies = ["fastapi", "fastmcp", "httpx", "pydantic", "uvicorn"]
+
+[project.optional-dependencies]
+live = ["anthropic>=0.40"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["frontend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
